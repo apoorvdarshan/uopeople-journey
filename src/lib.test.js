@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
-import {convertedTotal, convertUsd, rowValue, settledTotal, safeUrl} from './lib.js';
+import {convertedTotal, convertUsd, formatVisits, loadVisits, rowValue, settledTotal, safeUrl, VISITS_URL} from './lib.js';
 
 const data = JSON.parse(readFileSync(new URL('./data.json', import.meta.url)));
 
@@ -80,4 +80,80 @@ test('external links reject executable and local-file schemes', () => {
   assert.equal(safeUrl('javascript:alert(1)'), null);
   assert.equal(safeUrl('file:///private/transcript.pdf'), null);
   assert.equal(safeUrl('https://www.coursera.org/'), 'https://www.coursera.org/');
+});
+
+const today = '2026-12-15';
+function visitEnv({href = 'https://uopeople.apoorvdarshan.com/', stored = null, blocked = false, reply = {ok: true, json: async () => ({site: 'uopeople-journey', visits: 1234})}} = {}) {
+  const requests = [];
+  const saved = {};
+  const shown = [];
+  const env = {
+    location: new URL(href),
+    get localStorage() {
+      if (blocked) throw new Error('SecurityError');
+      return {getItem: key => key === 'visit-day' ? stored : null, setItem: (key, value) => {saved[key] = value;}};
+    },
+    fetch: async (url, options) => {
+      requests.push({url, ...options});
+      if (reply instanceof Error) throw reply;
+      return reply;
+    },
+  };
+  return {env, requests, saved, shown, load: () => loadVisits(visits => shown.push(visits), {env, today})};
+}
+
+test('visitor count is formatted with grouping and a singular for one', () => {
+  assert.equal(formatVisits(1), '1 visitor');
+  assert.equal(formatVisits(2), '2 visitors');
+  assert.equal(formatVisits(1234567), '1,234,567 visitors');
+});
+
+test('a browser counts once a day and otherwise only reads the count', async () => {
+  const first = visitEnv();
+  await first.load();
+  assert.deepEqual(first.requests, [{url: VISITS_URL, method: 'POST', headers: {accept: 'application/json'}}]);
+  assert.deepEqual(first.saved, {'visit-day': today});
+  assert.deepEqual(first.shown, [1234]);
+
+  const again = visitEnv({stored: today});
+  await again.load();
+  assert.equal(again.requests[0].method, 'GET');
+  assert.deepEqual(again.shown, [1234]);
+
+  const nextDay = visitEnv({stored: '2026-12-14'});
+  await nextDay.load();
+  assert.equal(nextDay.requests[0].method, 'POST');
+});
+
+test('blocked storage only reads the count, so it cannot inflate it', async () => {
+  const blocked = visitEnv({blocked: true});
+  await blocked.load();
+  assert.equal(blocked.requests[0].method, 'GET');
+  assert.deepEqual(blocked.shown, [1234]);
+});
+
+test('the counter stays off outside the deployed https site', async () => {
+  for (const href of ['http://uopeople.apoorvdarshan.com/', 'https://localhost:3000/', 'http://127.0.0.1:3000/', 'https://127.0.0.1/', 'https://[::1]:3000/']) {
+    const local = visitEnv({href});
+    await local.load();
+    assert.equal(local.requests.length, 0, href);
+    assert.deepEqual(local.shown, [], href);
+  }
+});
+
+test('failed or empty responses show nothing and are not remembered', async () => {
+  const replies = [
+    {ok: false, status: 403, json: async () => ({error: 'forbidden'})},
+    {ok: true, json: async () => ({site: 'uopeople-journey', visits: 0})},
+    {ok: true, json: async () => ({site: 'uopeople-journey', visits: '12'})},
+    {ok: true, json: async () => null},
+    {ok: true, json: async () => { throw new SyntaxError('Unexpected token'); }},
+    new TypeError('Failed to fetch'),
+  ];
+  for (const reply of replies) {
+    const failed = visitEnv({reply});
+    await failed.load();
+    assert.deepEqual(failed.shown, []);
+    assert.deepEqual(failed.saved, {});
+  }
 });

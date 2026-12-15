@@ -318,6 +318,10 @@ a { color: var(--berry); text-underline-offset: 0.18em; text-decoration-thicknes
 .site-footer p { max-width: 62em; }
 .footer-credit { margin-top: 6px; font-size: 0.8125rem; }
 .site-footer a { color: var(--on-dark); }
+.footer-visits { display: flex; align-items: center; gap: 6px; min-height: 1.6em; }
+.footer-visits > * { animation: visits-in 0.4s ease-out both; }
+.footer-visits svg { width: 15px; height: 15px; flex: none; }
+@keyframes visits-in { from { opacity: 0; } }
 
 /* Responsive */
 @media (max-width: 1000px) {

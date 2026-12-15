@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import data from './data.json';
 import snapshot from './rates.json';
-import {Courses, CreditMosaic, CurrencyContext, CurrencySelect, Degrees, Sources, Spending, StudyDetails, Timeline} from './components.jsx';
+import {Courses, CreditMosaic, CurrencyContext, CurrencySelect, Degrees, Sources, Spending, StudyDetails, Timeline, VisitorCount} from './components.jsx';
 import {convertedTotal, dateLabel, money} from './lib.js';
 
 const daysBetween = (start, end) => Math.round((new Date(`${end}T12:00:00`) - new Date(`${start}T12:00:00`)) / 86400000);
@@ -77,6 +77,7 @@ export default function App() {
         <p>A personal record of one student’s path, not an admissions or pricing guarantee. Not affiliated with or endorsed by University of the People.</p>
         <p className="footer-credit">Exchange rates: European Central Bank reference rates via <a href="https://frankfurter.dev" target="_blank" rel="noreferrer">Frankfurter</a>, {fx.value.live ? 'loaded live' : 'saved snapshot'} for {dateLabel(fx.value.date)}. Notes and records keep the currency of the original document.</p>
         <p className="footer-credit">UoPeople logo by University of the People, <a href="https://commons.wikimedia.org/wiki/File:University_of_the_people_logo.webp" target="_blank" rel="noreferrer">CC BY 4.0 via Wikimedia Commons</a>, recolored. {meta.name || 'Apoorv Darshan'}, {new Date().getFullYear()}.</p>
+        <VisitorCount/>
       </div>
     </footer>
   </CurrencyContext.Provider>;

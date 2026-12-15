@@ -61,6 +61,30 @@ export function safeUrl(value) {
   try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : null; } catch { return null; }
 }
 
+export const VISITS_URL = 'https://visits.apoorvdarshan.com/v1/uopeople-journey';
+
+export const formatVisits = (n) => new Intl.NumberFormat('en-US').format(n) + (n === 1 ? ' visitor' : ' visitors');
+
+// Public visitor count, only on the deployed site. A browser is counted (POST) at most once a day and otherwise only
+// reads the count (GET); blocked storage also reads, so it cannot inflate the number. Any failure shows nothing.
+export function loadVisits(onCount, {env = globalThis, today = new Date().toISOString().slice(0, 10)} = {}) {
+  try {
+    const {protocol, hostname} = env.location;
+    if (protocol !== 'https:' || /^(localhost|127\.|\[::1\])/.test(hostname)) return Promise.resolve();
+  } catch { return Promise.resolve(); }
+  let counted = true;
+  try { counted = env.localStorage.getItem('visit-day') === today; } catch {}
+  return Promise.resolve()
+    .then(() => env.fetch(VISITS_URL, {method: counted ? 'GET' : 'POST', headers: {accept: 'application/json'}}))
+    .then(response => response.ok ? response.json() : null)
+    .then(body => {
+      if (!(typeof body?.visits === 'number' && body.visits > 0)) return;
+      try { env.localStorage.setItem('visit-day', today); } catch {}
+      onCount(body.visits);
+    })
+    .catch(() => {});
+}
+
 export function exportCsv(rows) {
   const quote = (value) => {
     let text = String(value ?? '');

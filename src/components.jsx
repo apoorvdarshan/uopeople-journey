@@ -1,5 +1,5 @@
 import React, {createContext, useContext, useEffect, useMemo, useRef, useState} from 'react';
-import {convertUsd, convertedTotal, currencyName, dateLabel, exportCsv, hasAmount, money, rowValue, safeUrl} from './lib.js';
+import {convertUsd, convertedTotal, currencyName, dateLabel, exportCsv, formatVisits, hasAmount, loadVisits, money, rowValue, safeUrl} from './lib.js';
 
 export const CurrencyContext = createContext({currency: 'USD', rates: {}, date: null, live: false});
 
@@ -14,8 +14,15 @@ export function CurrencySelect({value, options, onChange, className = ''}) {
 }
 
 export function Icon({name = 'arrow', ...props}) {
-  const paths = {arrow: <><path d="M4 12h15m-5-5 5 5-5 5"/></>, external:<><path d="M8 5h11v11M19 5 5 19"/></>, search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>, download:<><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>, close:<><path d="m6 6 12 12M18 6 6 18"/></>, chevron:<path d="m7 10 5 5 5-5"/>, check:<path d="m5 12 4 4L19 6"/>, expand:<><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></>};
+  const paths = {arrow: <><path d="M4 12h15m-5-5 5 5-5 5"/></>, external:<><path d="M8 5h11v11M19 5 5 19"/></>, search:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></>, download:<><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></>, close:<><path d="m6 6 12 12M18 6 6 18"/></>, chevron:<path d="m7 10 5 5 5-5"/>, check:<path d="m5 12 4 4L19 6"/>, expand:<><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></>, visitor:<><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></>};
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
+}
+
+// The line keeps its height while the count loads, so the footer never shifts; it stays empty if the count fails.
+export function VisitorCount() {
+  const [visits, setVisits] = useState(null);
+  useEffect(() => {loadVisits(setVisits);}, []);
+  return <p className="footer-credit footer-visits">{visits > 0 && <><Icon name="visitor"/><span>{formatVisits(visits)}</span></>}</p>;
 }
 
 export const providerKind = provider => ({'Coursera': 'coursera', 'Sophia Learning': 'sophia', 'UoPeople': 'uopeople'})[provider] || 'other';

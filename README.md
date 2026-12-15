@@ -47,3 +47,5 @@ University of the People brand colours (plum, berry, pink, teal and gold) with A
 The site contains selected facts and standalone diploma images requested by the owner. Full transcripts, email bodies, address, date of birth, student identifiers, payment identifiers and credentials are not included. Diploma images are genuine supplied documents. The associate diploma is a phone photo, cleaned only for lighting: uneven light and the shadow removed and the paper whitened. Its wording, seal and signatures are unchanged.
 
 Research was read-only. Emails and source documents were not modified. The owner chose to publish the site publicly.
+
+The footer shows a visitor count from `https://visits.apoorvdarshan.com`, which counts visits anonymously: the IP address and browser type are used only as a salted hash, kept for six hours, to avoid counting the same visit twice; no cookies are set, and the browser stores just the date it was last counted.
