@@ -1,70 +1,46 @@
 # My UoPeople journey
 
-I earned my associate’s and bachelor’s degrees in Computer Science at University of the People. I paid **$581.89 out of pocket** and transferred **90 of the 120 credits** on my bachelor’s transcript. Here’s how the payments, scholarships and courses fit together.
+A local website documenting Apoorv Darshan's University of the People education: verified expenses, scholarships, milestones, transferred credits, courses taken at UoPeople, and both Computer Science diplomas.
 
-[Explore the site](https://uopeople.apoorvdarshan.com) · [Cost breakdown](https://uopeople.apoorvdarshan.com/#cost) · [Timeline](https://uopeople.apoorvdarshan.com/#timeline) · [Transfer credits](https://uopeople.apoorvdarshan.com/#credits) · [Diplomas](https://uopeople.apoorvdarshan.com/#degrees)
-
-This is Apoorv Darshan’s personal record. University of the People has no affiliation with this site and does not endorse it. Costs and transfer decisions can differ for other students. See [Sources & notes](https://uopeople.apoorvdarshan.com/#sources) for official policies and limitations.
-
-## Where the 120 credits came from
-
-Each square at the top of the site represents one three-credit course. The colours show where I earned the credits.
-
-| Where I studied | Courses | Credits |
-| --- | ---: | ---: |
-| Coursera | 21 | 63 |
-| Sophia Learning | 9 | 27 |
-| University of the People | 10 | 30 |
-| **Total** | **40** | **120** |
-
-The transfer table shows which UoPeople course each transfer counted toward, based on the portal’s transfer evaluation and degree audit. For Sophia, I could match each entry to the exact course I took. For Coursera, the evaluation lists 21 accepted courses without identifying which ACE subject fulfilled each one. I’ve listed those subjects separately by certificate to avoid guessing.
-
-## What I paid
-
-| Expense | Original payment(s) | USD equivalent |
-| --- | ---: | ---: |
-| UoPeople ledger | $427.00 | $427.00 |
-| Sophia Learning | $79.00 | $79.00 |
-| ProctorU (three purchases) | $52.08 | $52.08 |
-| Coursera Plus, including GST | ₹2,099 | $23.81 |
-| **Total** | **$558.08 + ₹2,099** | **$581.89** |
-
-A grant covered my application fee. I received a **$2,100 assessment scholarship**. The report confirms it covered ten assessments but doesn’t say how much of the award I used.
-
-The [sanitized dataset](src/data.json) separates cash payments from awards and waived fees. The total excludes duplicate bank notifications, renewal cancellations and ten unrelated Coursera certificate purchases from February 2025.
-
-### Why the exchange rate matters
-
-The USD total uses the European Central Bank reference rate on the day I paid for Coursera Plus (19 September 2025), via [Frankfurter](https://frankfurter.dev): **₹2,099 ÷ 88.16 = $23.81** after rounding.
-
-Try switching the [cost table](https://uopeople.apoorvdarshan.com/#cost) to INR. Coursera Plus stays at exactly ₹2,099 while the dollar payments convert at the latest available rate. The site defaults to USD and remembers your choice of ECB reference currency in the browser. You can also switch currencies in the header.
-
-Rates come from https://api.frankfurter.dev with a [saved snapshot](src/rates.json) for offline use. Notes, timeline entries and source records retain their original currencies.
+Live at **https://uopeople.apoorvdarshan.com**.
 
 ## Run locally
 
-From the repository root, use Node.js 22.12+ and npm:
-
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
-Open http://127.0.0.1:3000. Vite listens only on the loopback address and stops if port 3000 is already in use.
+Open http://localhost:3000. The dev server binds only to `127.0.0.1` and refuses to silently switch ports.
 
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Check payment totals, transcript credits, diploma assets, links and visitor counting. |
-| `npm run build` | Build the static site into `dist/`. |
-| `npm run preview` | Serve the build locally on the same port. Stop the dev server first. |
+```sh
+npm run build
+npm test
+```
 
-### Deployment
+## Deploy
 
-`npm run deploy` builds the site and runs Wrangler. It requires the Wrangler CLI and Cloudflare access. The checked-in [Workers configuration](wrangler.jsonc) serves static assets on **uopeople.apoorvdarshan.com**. Change the custom domain before deploying a fork.
+The site is static and served by Cloudflare Workers static assets on the `uopeople.apoorvdarshan.com` custom domain (`wrangler.jsonc`).
 
-## Design and attribution
+```sh
+npm run deploy
+```
 
-The site uses UoPeople’s plum, berry, pink, teal and gold palette with Atkinson Hyperlegible Next. Light and dark themes follow the visitor’s system setting. The [University of the People logo](https://commons.wikimedia.org/wiki/File:University_of_the_people_logo.webp) is by University of the People (CC BY 4.0 via Wikimedia Commons). The [local brand assets](public/brand/) are recoloured versions.
+## Evidence and accounting
+
+The sanitized dataset is `src/data.json`. Confirmed spending is **USD 581.89**: USD 558.08 paid in dollars plus the INR 2,099 Coursera Plus payment, converted at ₹88.16 per $1 (European Central Bank reference rate on the payment date, 19 Sep 2025, via Frankfurter) to USD 23.81. The university ledger accounts for USD 427, Sophia USD 79, and three ProctorU purchases USD 52.08. Coursera Plus accounts for INR 2,099 including GST (USD 23.81).
+
+The application fee was grant-covered. A USD 2,100 assessment scholarship was awarded; the report confirms ten assessments covered, without printing the amount actually drawn. Awards, waived fees, bank notifications for already-counted purchases, and renewal cancellations are not added to personal cash spending. Ten unrelated February 2025 Coursera certificate purchases are excluded from this degree pathway.
+
+The official transcript records 63 Coursera transfer credits, 27 Sophia transfer credits and 30 credits earned at UoPeople. The transfer table lists the UoPeople course each transfer was accepted as, from the portal's transfer credit evaluation and degree audit. Sophia rows name the exact Sophia course accepted. For Coursera, the evaluation lists the 21 accepted courses but not which ACE subject filled each, so the 21 subjects are listed separately by certificate rather than paired. Historical personal results are not guarantees for future applicants. See the site's Sources & notes for official policy links and limitations.
+
+## Currency
+
+The site shows US dollars by default. Visitors can switch every amount to any ECB reference currency from the header or the cost table; the choice is remembered in the browser. Conversions use the latest rates from `https://api.frankfurter.dev`, falling back to the saved snapshot in `src/rates.json` when offline. Payments made in the chosen currency keep their exact original amount. Notes, timeline text and source records keep the currency of the original document.
+
+## Design
+
+University of the People brand colours (plum, berry, pink, teal and gold) with Atkinson Hyperlegible Next. Light and dark themes follow the visitor's system setting. The hero shows all 40 three-credit courses on the transcript as squares, coloured by where each was earned. The UoPeople logo comes from Wikimedia Commons (CC BY 4.0) and is recoloured into `public/brand/`. This is a personal site, not affiliated with or endorsed by the university.
 
 ## Privacy
 
