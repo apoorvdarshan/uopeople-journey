@@ -247,7 +247,7 @@ export function Degrees({degrees}) {
       <SectionHeading id="degrees-title" title="The diplomas">Both in Computer Science. The associate’s came first, on the way to the bachelor’s.</SectionHeading>
       <div className="degree-grid">{degrees.map((degree, index) => <article className="degree" key={degree.id || index}>
         <button type="button" className="degree-image" onClick={event => open(event, degree)} disabled={!degree.image} aria-label={`Enlarge the ${degree.title} diploma`}>
-          {degree.image ? <img src={degree.image} alt={`${degree.title} diploma awarded to Apoorv Darshan`} loading="lazy"/> : <span className="degree-pending">Document pending</span>}
+          {degree.image ? <img src={import.meta.env.BASE_URL + degree.image.slice(1)} alt={`${degree.title} diploma awarded to Apoorv Darshan`} loading="lazy"/> : <span className="degree-pending">Document pending</span>}
           <span className="degree-zoom"><Icon name="expand"/></span>
         </button>
         <div className="degree-info">
@@ -263,7 +263,7 @@ export function Degrees({degrees}) {
     </div>
     <dialog ref={dialogRef} className="degree-dialog" aria-labelledby="degree-dialog-title" onClose={() => setSelected(null)} onClick={event => {if (event.target === event.currentTarget) close();}}>
       <div className="dialog-heading"><h3 id="degree-dialog-title">{selected?.title}</h3><button autoFocus className="icon-button" type="button" onClick={close} aria-label="Close diploma preview"><Icon name="close"/></button></div>
-      {selected?.image && <img src={selected.image} alt={`${selected.title} diploma awarded to Apoorv Darshan`}/>}
+      {selected?.image && <img src={import.meta.env.BASE_URL + selected.image.slice(1)} alt={`${selected.title} diploma awarded to Apoorv Darshan`}/>}
       <p>The diploma page only. Full transcripts are not published here.</p>
     </dialog>
   </section>;

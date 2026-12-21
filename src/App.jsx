@@ -42,7 +42,7 @@ export default function App() {
     <header className="hero">
       <div className="masthead">
         <div className="brand">
-          <img src="/brand/uopeople-logo-white.png" alt="University of the People" width="1043" height="259"/>
+          <img src={`${import.meta.env.BASE_URL}brand/uopeople-logo-white.png`} alt="University of the People" width="1043" height="259"/>
           <span>A personal record by {meta.name || 'Apoorv Darshan'}</span>
         </div>
         <div className="masthead-actions">
@@ -72,7 +72,7 @@ export default function App() {
       <Sources sources={sources} notes={notes} lastVerified={meta.lastVerified}/>
     </main>
     <footer className="site-footer">
-      <img src="/brand/uopeople-shield-white.png" alt="" width="361" height="259"/>
+      <img src={`${import.meta.env.BASE_URL}brand/uopeople-shield-white.png`} alt="" width="361" height="259"/>
       <div>
         <p>A personal record of one student’s path, not an admissions or pricing guarantee. Not affiliated with or endorsed by University of the People.</p>
         <p className="footer-credit">Exchange rates: European Central Bank reference rates via <a href="https://frankfurter.dev" target="_blank" rel="noreferrer">Frankfurter</a>, {fx.value.live ? 'loaded live' : 'saved snapshot'} for {dateLabel(fx.value.date)}. Notes and records keep the currency of the original document.</p>

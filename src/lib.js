@@ -73,13 +73,13 @@ export function loadVisits(onCount, {env = globalThis, today = new Date().toISOS
     if (protocol !== 'https:' || /^(localhost|127\.|\[::1\])/.test(hostname)) return Promise.resolve();
   } catch { return Promise.resolve(); }
   let counted = true;
-  try { counted = env.localStorage.getItem('visit-day') === today; } catch {}
+  try { counted = env.localStorage.getItem('uopeople-journey:visit-day') === today; } catch {}
   return Promise.resolve()
     .then(() => env.fetch(VISITS_URL, {method: counted ? 'GET' : 'POST', headers: {accept: 'application/json'}}))
     .then(response => response.ok ? response.json() : null)
     .then(body => {
       if (!(typeof body?.visits === 'number' && body.visits > 0)) return;
-      try { env.localStorage.setItem('visit-day', today); } catch {}
+      try { env.localStorage.setItem('uopeople-journey:visit-day', today); } catch {}
       onCount(body.visits);
     })
     .catch(() => {});

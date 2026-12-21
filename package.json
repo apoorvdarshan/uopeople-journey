@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 3000 --strictPort",
-    "build": "vite build",
+    "build": "vite build --base=/uopeople-journey/",
     "preview": "vite preview --host 127.0.0.1 --port 3000 --strictPort",
     "test": "node --test src/lib.test.js",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && npx --yes gh-pages@6.3.0 -d dist --nojekyll"
   },
   "dependencies": {
     "react": "^19.3.1",

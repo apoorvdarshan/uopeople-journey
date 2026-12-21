@@ -2,7 +2,7 @@
 
 A local website documenting Apoorv Darshan's University of the People education: verified expenses, scholarships, milestones, transferred credits, courses taken at UoPeople, and both Computer Science diplomas.
 
-Live at **https://uopeople.apoorvdarshan.com**.
+Live at **https://apoorvdarshan.github.io/uopeople-journey/**.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ npm test
 
 ## Deploy
 
-The site is static and served by Cloudflare Workers static assets on the `uopeople.apoorvdarshan.com` custom domain (`wrangler.jsonc`).
+GitHub Pages serves the Vite build from the `gh-pages` branch. To publish:
 
 ```sh
 npm run deploy
