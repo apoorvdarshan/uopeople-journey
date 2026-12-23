@@ -2,7 +2,7 @@
 
 A local website documenting Apoorv Darshan's University of the People education: verified expenses, scholarships, milestones, transferred credits, courses taken at UoPeople, and both Computer Science diplomas.
 
-Live at **https://apoorvdarshan.github.io/uopeople-journey/**.
+Live at **https://uopeople.apoorvdarshan.com/**.
 
 ## Run locally
 

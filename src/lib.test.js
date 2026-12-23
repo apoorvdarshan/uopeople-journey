@@ -83,7 +83,7 @@ test('external links reject executable and local-file schemes', () => {
 });
 
 const today = '2026-12-15';
-function visitEnv({href = 'https://apoorvdarshan.github.io/uopeople-journey/', stored = null, blocked = false, reply = {ok: true, json: async () => ({site: 'uopeople-journey', visits: 1234})}} = {}) {
+function visitEnv({href = 'https://uopeople.apoorvdarshan.com/', stored = null, blocked = false, reply = {ok: true, json: async () => ({site: 'uopeople-journey', visits: 1234})}} = {}) {
   const requests = [];
   const saved = {};
   const shown = [];
@@ -133,7 +133,7 @@ test('blocked storage only reads the count, so it cannot inflate it', async () =
 });
 
 test('the counter stays off outside the deployed https site', async () => {
-  for (const href of ['http://apoorvdarshan.github.io/uopeople-journey/', 'https://localhost:3000/', 'http://127.0.0.1:3000/', 'https://127.0.0.1/', 'https://[::1]:3000/']) {
+  for (const href of ['http://uopeople.apoorvdarshan.com/', 'https://localhost:3000/', 'http://127.0.0.1:3000/', 'https://127.0.0.1/', 'https://[::1]:3000/']) {
     const local = visitEnv({href});
     await local.load();
     assert.equal(local.requests.length, 0, href);
